@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/@prisma/client/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Member {
+  id         Int       @id @default(autoincrement())
+  code       String    @unique
+  name       String
+  penaltyEnd DateTime?
+  borrows    Borrow[]
+}
+
+model Book {
+  id      Int      @id @default(autoincrement())
+  code    String   @unique
+  title   String
+  author  String
+  stock   Int
+  borrows Borrow[]
+}
+
+model Borrow {
+  id         Int       @id @default(autoincrement())
+  memberId   Int
+  bookId     Int
+  borrowedAt DateTime  @default(now())
+  returnedAt DateTime?
+  book       Book      @relation(fields: [bookId], references: [id])
+  member     Member    @relation(fields: [memberId], references: [id])
+}
